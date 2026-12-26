@@ -1,0 +1,62 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "TrailWeave",
+  "version": "1.0.0",
+  "identifier": "com.trailweave.planner",
+  "build": {
+    "beforeDevCommand": "npm run prepare:frontend",
+    "beforeBuildCommand": "npm run prepare:frontend",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "织径 TrailWeave",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 700,
+        "center": true,
+        "resizable": true,
+        "fullscreen": false,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' data: blob: https://server.arcgisonline.com https://*.arcgisonline.com https://*.tile.openstreetmap.org",
+        "connect-src": "'self' ipc: http://ipc.localhost https://server.arcgisonline.com https://*.tile.openstreetmap.org",
+        "font-src": "'self' data:",
+        "object-src": "'none'",
+        "base-uri": "'self'"
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "category": "public.app-category.travel",
+    "shortDescription": "织径 TrailWeave — 手绘 GPX / FIT 路线规划工具",
+    "longDescription": "织径 TrailWeave 是一款参考轨迹分层与手工绘制相结合的 GPX / FIT 路线规划工具，支持中英双语和本地原生文件导出。",
+    "copyright": "Copyright © 2026 TrailWeave contributors",
+    "license": "MIT",
+    "licenseFile": "../LICENSE",
+    "macOS": {
+      "minimumSystemVersion": "12.0",
+      "signingIdentity": "-",
+      "hardenedRuntime": false
+    }
+  }
+}
